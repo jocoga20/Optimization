@@ -1,0 +1,47 @@
+import numpy as np
+
+from Dataset import Dataset
+my_dtype = np.double
+
+my_clip = lambda x: np.core.umath.maximum(np.core.umath.minimum(x, 700), -700) 
+cexp = lambda x: np.exp(my_clip(x))
+
+sigmoid = lambda x: 1 / (1 + cexp(-x))
+
+class LogisticRegression:
+    def __init__(self, dataset, regularizer_constant=1):
+        self.X = dataset.instance_matrix
+        self.y = dataset.targets
+        self.regularizer_constant = regularizer_constant
+    
+    def load_from_file(dataset_name, regularizer_constat=1):
+        return LogisticRegression(Dataset.load_from_file(dataset_name), regularizer_constat)
+    
+    def inference(self, weights, instance_index):
+        return sigmoid(np.dot(weights, self.X[instance_index]))
+    
+    def accuracy(self, weights):
+        preds = sigmoid(np.dot(self.X, weights))
+        to_prediction = np.vectorize(lambda x: 1 if x > 0.5 else -1)
+        preds = to_prediction(preds)
+        preds = np.abs((preds - self.y))/2
+        return 1 - np.sum(preds) / self.X.shape[0]
+
+    def loss(self, weights):
+        z = np.dot(self.X, weights)
+        z = -self.y * z
+        z = cexp(z)
+        z = z + 1
+        z = np.log(z)
+        z = np.sum(z)
+        return z + self.regularizer_constant * np.dot(weights, weights) # l2 regularizer
+
+    def loss_gradient(self, weights):
+        r = np.dot(self.X, weights)
+        r = - self.y * r
+        r = sigmoid(r)
+        r = self.y * r
+        return -np.dot(self.X.T, r) + 2 * self.regularizer_constant * weights # l2 regularizer derived
+
+    def get_feature_dimension(self):
+        return self.X.shape[1]

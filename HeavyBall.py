@@ -1,0 +1,37 @@
+import numpy as np
+
+from DescentMethod import DescentMethod
+
+class HeavyBall(DescentMethod):
+    def __init__(self, alpha, beta):
+        super().__init__()
+        self.alpha = alpha
+        self.beta = beta
+
+    def descent(self, x0, f, g, eps, max_it):
+        super().descent(x0, f, g, eps, max_it)
+        gx = g(x0)
+        x1 = x0 - self.alpha * gx
+        g2 = np.dot(gx, gx)
+        it = 0
+
+        while g2 > eps:
+            if it == max_it:
+                return x1
+            x0 = x1 - self.alpha * g(x1) + self.beta * (x1 - x0)
+            x1, x0 = x0, x1
+            
+            fx = f(x1)
+            self.save_f(fx)
+            gx = g(x1)
+            g2 = np.dot(gx, gx)
+
+            it += 1
+
+        
+
+        print(f'{it}/{max_it}')
+        return x1
+    
+    def __str__(self):
+        return f'HB(a={self.alpha}, b={self.beta})'
