@@ -14,12 +14,11 @@ class Armijo(DescentMethod):
         fx = f(x0)
         gx = g(x0)
         g2 = np.dot(gx, gx)
-        it = 0
 
-        while g2 > eps:
-            if it == max_it:
-                print('Ending for MAX IT')
-                return x0
+        for it in range(int(max_it)):
+            if g2 <= eps:
+                print('Gradient condition arrest.')
+                break
             alpha = self.init_step
             fx1 = f(x0 - alpha * gx)
             while fx1 > fx - self.slope * alpha * g2:
@@ -31,10 +30,10 @@ class Armijo(DescentMethod):
             gx = g(x0)
             g2 = np.dot(gx, gx)
             
-            if it % 1000==0:
+            if it % 1000 == 0:
                 print(f'Loss: {fx} g2: {g2}')
-            it += 1
         
+        print('Iteration limit reached.')
         return x0
     
     def __str__(self):
