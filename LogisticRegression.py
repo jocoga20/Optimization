@@ -48,5 +48,5 @@ class LogisticRegression:
         r = self.y * r
         return -np.dot(self.X.T, r) + 2 * self.regularizer_constant * weights # l2 regularizer derived
 
-    def get_feature_dimension(self):
+    def feature_size(self):
         return self.X.shape[1]

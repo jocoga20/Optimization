@@ -1,1 +1,7 @@
-- controllo correttezza, confronto lbfgs
+- qualche esperimento
+- controllo correttezza, confronto lbfgs: loss value, controllo buona accuracy
+- proprieta convergenza globale, diversi starting point
+- efficiency: set up dove tutti convergono
+    - plot runtime vs fk - f*
+    - plot 1 / (fk - f*) vs #iterations
+    - theoretical trend rispettato per i vari ottimizzatori?

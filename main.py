@@ -86,7 +86,7 @@ def calc_all(method, ds_name, optimizers, do_plots, calc_mode, dist=None, log_le
     if method == 'one' or method == 'zero':
         dist = None
     r = LogisticRegression.load_from_file(f'datasets/{ds_name}')
-    p = r.get_feature_dimension()
+    p = r.feature_size()
     x0, xs = x0_from_method_name(method, p, dist, r)
     fs = r.loss(xs)
 

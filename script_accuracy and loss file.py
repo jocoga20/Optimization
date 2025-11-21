@@ -14,7 +14,7 @@ optimizers = [Armijo(init_step=0.1, shrink_factor=0.5, slope=0.1),
 with open('results/accuracy.txt', 'w') as acc_file, open('results/loss.txt', 'w') as loss_file:
     for name in dataset_names:
         r = LogisticRegression.load_from_file(f'datasets/{name}')
-        p = r.get_feature_dimension()
+        p = r.feature_size()
         x0 = np.ones(p)
         xs = minimize(x0=x0, fun=r.loss, jac=r.loss_gradient, tol=1e-10).x
 
