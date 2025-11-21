@@ -3,9 +3,8 @@ import numpy as np
 from Dataset import Dataset
 my_dtype = np.double
 
-my_clip = lambda x: np.core.umath.maximum(np.core.umath.minimum(x, 700), -700) 
+my_clip = lambda x: np.maximum(np.minimum(x, 700), -700) 
 cexp = lambda x: np.exp(my_clip(x))
-
 sigmoid = lambda x: 1 / (1 + cexp(-x))
 
 class LogisticRegression:
@@ -14,10 +13,16 @@ class LogisticRegression:
         self.y = dataset.targets
         self.regularizer_constant = regularizer_constant
     
+    @staticmethod
     def load_from_file(dataset_name, regularizer_constat=1):
         return LogisticRegression(Dataset.load_from_file(dataset_name), regularizer_constat)
     
+    @staticmethod
+    def load_from_url(url, regularizer_constant=1):
+        return LogisticRegression(Dataset.load_from_url(url), regularizer_constant)
+    
     def inference(self, weights, instance_index):
+        """Outputs probabilities of a single element being part of positive class."""
         return sigmoid(np.dot(weights, self.X[instance_index]))
     
     def accuracy(self, weights):
