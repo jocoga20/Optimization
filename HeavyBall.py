@@ -17,6 +17,7 @@ class HeavyBall(DescentMethod):
 
         while g2 > eps:
             if it == max_it:
+                print('Ending for MAX IT')
                 return x1
             x0 = x1 - self.alpha * g(x1) + self.beta * (x1 - x0)
             x1, x0 = x0, x1
@@ -28,9 +29,6 @@ class HeavyBall(DescentMethod):
 
             it += 1
 
-        
-
-        print(f'{it}/{max_it}')
         return x1
     
     def __str__(self):

@@ -45,7 +45,6 @@ class Nesterov(DescentMethod):
 
             it += 1            
             
-        print(f'{it}/{max_it}')
         return y
     
     def __str__(self):

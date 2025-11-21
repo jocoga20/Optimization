@@ -35,7 +35,6 @@ class Armijo(DescentMethod):
                 print(f'Loss: {fx} g2: {g2}')
             it += 1
         
-        print(f'{it}/{max_it}')
         return x0
     
     def __str__(self):
