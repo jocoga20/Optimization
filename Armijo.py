@@ -9,16 +9,16 @@ class Armijo(DescentMethod):
         self.shrink_factor = shrink_factor
         self.slope = slope
 
-    def descent(self, x0, f, g, eps, max_it):
-        super().descent(x0, f, g, eps, max_it)
+    def descent(self, x0, f, g, eps, max_it, print_every = None):
+        super().descent(x0, f, g, eps, max_it, print_every)
         fx = f(x0)
         gx = g(x0)
         g2 = np.dot(gx, gx)
 
         for it in range(int(max_it)):
             if g2 <= eps:
-                print('Gradient condition arrest.')
-                break
+#                print('Gradient condition arrest.')
+                return x0
             alpha = self.init_step
             fx1 = f(x0 - alpha * gx)
             while fx1 > fx - self.slope * alpha * g2:
@@ -29,11 +29,9 @@ class Armijo(DescentMethod):
             fx = fx1
             gx = g(x0)
             g2 = np.dot(gx, gx)
-            
-            if it % 1000 == 0:
-                print(f'Loss: {fx} g2: {g2}')
+            self.after_save(print_every, it, fx, g2)
         
-        print('Iteration limit reached.')
+#        print('Iteration limit reached.')
         return x0
     
     def __str__(self):

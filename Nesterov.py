@@ -6,8 +6,8 @@ class Nesterov(DescentMethod):
     def __init__(self):
         super().__init__()
 
-    def descent(self, x0, f, g, eps, max_it):
-        super().descent(x0, f, g, eps, max_it)
+    def descent(self, x0, f, g, eps, max_it, print_every = None):
+        super().descent(x0, f, g, eps, max_it, print_every)
         square = lambda x: np.dot(x, x)
         norm2 = lambda x: np.sqrt(square(x))
         
@@ -22,15 +22,14 @@ class Nesterov(DescentMethod):
 
         for it in range(int(max_it)):
             if square(gy) <= eps:
-                print('Gradient condition arrest.')
+#                print('Gradient condition arrest.')
                 return y
             j = 0
             fy = f(y)
             gy = g(y)
             
-            if it % 1000 == 0:
-                print(f'Loss: {fy} g2: {square(gy)}')
             self.save_f(fy)
+            self.after_save(print_every, it, fy, square(gy))
             while fy - f(y - alpha * gy / np.pow(2, j)) < alpha * square(gy) / np.pow(2, j+1):
                 j += 1
 
@@ -42,7 +41,7 @@ class Nesterov(DescentMethod):
             a0, a1 = a1, a0
             x0, x1 = x1, x0 
             
-        print('Iteration limit reached.')
+#        print('Iteration limit reached.')
         return y
     
     def __str__(self):

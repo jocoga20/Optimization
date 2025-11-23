@@ -25,12 +25,18 @@ class LogisticRegression:
         """Outputs probabilities of a single element being part of positive class."""
         return sigmoid(np.dot(weights, self.X[instance_index]))
     
-    def accuracy(self, weights):
+    def __count_corrects(self, weights):
         preds = sigmoid(np.dot(self.X, weights))
         to_prediction = np.vectorize(lambda x: 1 if x > 0.5 else -1)
         preds = to_prediction(preds)
-        preds = np.abs((preds - self.y))/2
-        return 1 - np.sum(preds) / self.X.shape[0]
+        preds = np.abs((preds + self.y))/2
+        return np.sum(preds)
+
+    def accuracy(self, weights):
+        return self.__count_corrects(weights) / self.X.shape[0]
+    
+    def accuracy_fraction(self, weights):
+        return f'{int(self.__count_corrects(weights))} / {self.X.shape[0]}'
 
     def loss(self, weights):
         z = np.dot(self.X, weights)

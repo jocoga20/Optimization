@@ -1,0 +1,29 @@
+from Armijo import Armijo
+from HeavyBall import HeavyBall
+from LogisticRegression import LogisticRegression
+from Nesterov import Nesterov
+
+from os import listdir
+from utils import lbfgsb
+import numpy as np
+
+def show_results(xk, fk, lr):
+    print(f'\tAccuracy: {lr.accuracy_fraction(xk)}, Loss: {fk}\n')
+
+datasets = listdir('datasets')
+optimizers = [Armijo(init_step=1e-2, shrink_factor=1e-1, slope=1e-1), HeavyBall(alpha=1e-3, beta=.99), Nesterov()]
+
+for dataset in datasets:
+    print(f'{dataset}:')
+    lr = LogisticRegression.load_from_file(f'datasets/{dataset}')
+    p = lr.feature_size()
+    x0 = np.ones(p)
+    print(f'\tL-BFGS-B:')
+    xstar, fstar = lbfgsb(regression=lr, x0=x0, tol=1e-10)
+    show_results(xstar, fstar, lr)
+
+    for optimizer in optimizers:
+        print(f'\t{optimizer}:')
+        xk = optimizer.descent(x0=x0.copy(), f=lr.loss, g=lr.loss_gradient, eps=1e-10, max_it=1e4)
+        fk = optimizer.f_values[-1]
+        show_results(xk, fk, lr)

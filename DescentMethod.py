@@ -5,7 +5,14 @@ class DescentMethod:
         self.f_values = []
         self.runtimes = []
 
-    def descent(self, x0, f, g, eps, max_it):
+    def after_save(self, print_every, it, fx, g2):
+        if print_every is not None and it % print_every == 0:
+            self.print_log(fx, g2)
+
+    def print_log(self, fx, g2):
+        print(f'Loss: {fx}, g2: {g2}')
+        
+    def descent(self, x0, f, g, eps, max_it, print_every):
         self.t0 = perf_counter()
     
     def parameter_notation(self, parameter):

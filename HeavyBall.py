@@ -8,15 +8,15 @@ class HeavyBall(DescentMethod):
         self.alpha = alpha
         self.beta = beta
 
-    def descent(self, x0, f, g, eps, max_it):
-        super().descent(x0, f, g, eps, max_it)
+    def descent(self, x0, f, g, eps, max_it, print_every = None):
+        super().descent(x0, f, g, eps, max_it, print_every)
         gx = g(x0)
         x1 = x0 - self.alpha * gx
         g2 = np.dot(gx, gx)
 
         for it in range(int(max_it)):
             if g2 <= eps:
-                print('Gradient condition arrest.')
+#                print('Gradient condition arrest.')
                 return x1
             x0 = x1 - self.alpha * g(x1) + self.beta * (x1 - x0)
             x1, x0 = x0, x1
@@ -25,11 +25,9 @@ class HeavyBall(DescentMethod):
             self.save_f(fx)
             gx = g(x1)
             g2 = np.dot(gx, gx)
+            self.after_save(print_every, it, fx, g2)
 
-            if it % 1000 == 0:
-                print(f'Loss: {fx} g2: {g2}')
-
-        print('Iteration limit reached.')
+#        print('Iteration limit reached.')
         return x1
     
     def __str__(self):
