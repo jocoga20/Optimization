@@ -23,7 +23,7 @@ class Nesterov(DescentMethod):
         it = 0
 
         while square(gy) > eps and it < max_it:
-            powj = 1
+            powj = np.array(1)
             fy = f(y)
             gy = g(y)
             
