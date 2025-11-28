@@ -3,8 +3,8 @@ import numpy as np
 from Dataset import Dataset
 my_dtype = np.double
 
-my_clip = lambda x: np.maximum(np.minimum(x, 700), -700) 
-cexp = lambda x: np.exp(my_clip(x))
+#my_clip = lambda x: np.maximum(np.minimum(x, 700), -700) 
+#cexp = lambda x: np.exp(my_clip(x))
 sigmoid = lambda x: 1 / (1 + np.exp(-x))
 
 class LogisticRegression:
