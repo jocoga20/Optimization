@@ -2,7 +2,7 @@ from Armijo import Armijo
 from HeavyBall import HeavyBall
 from LogisticRegression import LogisticRegression
 from utils import lbfgsb
-from starting_points import even_method, odd_method
+from starting_points import random_method
 import numpy as np
 from plots import runtime_vs_error
 
@@ -13,7 +13,7 @@ opt = HeavyBall(alpha=0.001, beta=.999)
 
 xs, fs = lbfgsb(r, np.random.random(size=p), 1e-10)
 
-x0 = odd_method(xs, 1)
+x0 = random_method(xs, 1, 1400)
 
 print(np.linalg.norm(x0 - xs))
 

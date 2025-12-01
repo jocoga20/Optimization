@@ -1,6 +1,10 @@
 import numpy as np
 from math import sqrt
 
+def default_method(x0, distance):
+    p = x0.shape[0]
+    return x0 + np.ones(p) * distance / sqrt(p)
+
 def even_dx(p):
     dx = np.ones(p)
     for i in range(1, p, 2):
@@ -15,7 +19,8 @@ def odd_method(x0, distance):
     p = x0.shape[0]
     return x0 - even_dx(p) * distance / sqrt(p)
 
-def random_method(x0, distance):
+def random_method(x0, distance, seed=42):
     p = x0.shape[0]
-    dx = np.random.random(p)
+    rng = np.random.default_rng(seed)
+    dx = rng.random(p)
     return x0 + dx / np.linalg.norm(dx) * distance
