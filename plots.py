@@ -6,8 +6,8 @@ def runtime_vs_error(fk, fstar, runtime):
     plt.xlabel('runtime (ns)')
     plt.ylabel(r'$f_k - f^*$')
     plt.title('runtime vs error')
-    plt.xscale('log', base=10)
-    plt.yscale('log', base=10)
+#    plt.xscale('log', base=10)
+#    plt.yscale('log', base=10)
     plt.show()
 
 def reverse_error_vs_iterations(fk, fstar):

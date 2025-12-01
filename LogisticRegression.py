@@ -3,11 +3,10 @@ import numpy as np
 from Dataset import Dataset
 my_dtype = np.double
 
-my_clip = lambda x: np.maximum(np.minimum(x, 700), -700) 
-#cexp = lambda x: np.exp(my_clip(x))
-cexp = lambda x: np.exp(x)
-sigmoid = lambda x: 1 / (1 + cexp(-x))
-
+def sigmoid(x):
+    x = np.clip(x, -700, 700)
+    return 1 / (1 + np.exp(-x))
+    
 class LogisticRegression:
     def __init__(self, dataset, regularizer_constant=1):
         self.X = dataset.instance_matrix
@@ -42,7 +41,8 @@ class LogisticRegression:
     def loss(self, weights):
         z = np.dot(self.X, weights)
         z = -self.y * z
-        z = cexp(z)
+        z = np.clip(z, -700, 700)
+        z = np.exp(z)
         z = z + 1
         z = np.log(z)
         z = np.sum(z)

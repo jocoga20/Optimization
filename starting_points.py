@@ -1,16 +1,21 @@
 import numpy as np
+from math import sqrt
 
-def random_far_from(x0, distance):
-    p = x0.shape[0]
-    dx = np.random.random(size=p)
-    dx = dx / np.linalg.norm(dx) * distance
-    return x0 + dx
-
-def even(p):
-    x = np.ones(p)
+def even_dx(p):
+    dx = np.ones(p)
     for i in range(1, p, 2):
-        x[i] *= -1
-    return x
+        dx[i] *= -1
+    return dx
 
-def odd(p):
-    return even(p) * -1
+def even_method(x0, distance):
+    p = x0.shape[0]
+    return x0 + even_dx(p) * distance / sqrt(p)
+
+def odd_method(x0, distance):
+    p = x0.shape[0]
+    return x0 - even_dx(p) * distance / sqrt(p)
+
+def random_method(x0, distance):
+    p = x0.shape[0]
+    dx = np.random.random(p)
+    return x0 + dx / np.linalg.norm(dx) * distance
