@@ -1,14 +1,24 @@
 from Armijo import Armijo
+from HeavyBall import HeavyBall
 from LogisticRegression import LogisticRegression
-import starting_points as sp
+from Nesterov import Nesterov
 import numpy as np
-import plots
-from utils import lbfgsb
 
+from plots import reverse_error_vs_iterations, runtime_vs_error
+from utils import lbfgsb
+from starting_points import random_method
+
+optims = [Armijo(.1, .5, .1), HeavyBall(5e-4, .9), Nesterov()]
 lr = LogisticRegression.load_from_file('datasets/a3a')
 p = lr.feature_size()
-opt = Armijo(init_step=.1, shrink_factor=.5, slope=.1)
-x0 = sp.default_method(np.zeros(p), 10)
-xs, fs = lbfgsb(lr, x0, 1e-10)
-opt.descent(x0, lr.loss, lr.loss_gradient, 1e-10, 1e4, 1_000)
-plots.reverse_error_vs_iterations(fk=opt.f_values, fstar=fs, xlogscale=False)
+x0 = random_method(np.zeros(p), 1)
+_, fs = lbfgsb(lr, x0, 1e-10)
+
+for optim in optims:
+    xk = optim.descent(x0.copy(), lr.loss, lr.loss_gradient, 1e-10, 2_000, 1_000)
+
+#reverse_error_vs_iterations(optims, fs, '')
+reverse_error_vs_iterations(optims, fs, 'x')
+reverse_error_vs_iterations(optims, fs, 'xy')
+
+
