@@ -1,13 +1,19 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-def runtime_vs_error(fk, fstar, runtime):
-    plt.scatter(runtime , fk - fstar, s=4, marker='o')
+def runtime_vs_error(optimizers, fstar, logscale=2):
+    for o in optimizers:
+        fk = o.f_values
+        runtimes = o.runtimes
+        plt.scatter(runtimes , fk - fstar, s=4, marker='o', label=str(o))
+    
     plt.xlabel('runtime (ns)')
     plt.ylabel(r'$f_k - f^*$')
     plt.title('runtime vs error')
-    plt.xscale('log', base=10)
-    plt.yscale('log', base=10)
+    if logscale > 0:
+        plt.xscale('log', base=10)
+        if logscale > 1:
+            plt.yscale('log', base=10)
     plt.show()
 
 def reverse_error_vs_iterations(fk, fstar, xlogscale=False):
