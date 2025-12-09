@@ -1,36 +1,30 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-def runtime_vs_error(optimizers, fstar, logscale=2):
+def set_logscale(logscale):
+    if 'x' in logscale:
+        plt.xscale('log', base=10)
+    if 'y' in logscale:
+        plt.yscale('log', base=10)
+
+def finish_scatter_plot(xlabel, ylabel, title, logscale):
+    plt.xlabel(xlabel)
+    plt.ylabel(ylabel)
+    plt.title(title)
+    set_logscale(logscale)
+    plt.legend()
+    plt.show()
+
+def runtime_vs_error(optimizers, fstar, logscale=''):
     for o in optimizers:
         fk = o.f_values
         runtimes = o.runtimes
         plt.scatter(runtimes , fk - fstar, s=4, marker='o', label=str(o))
-    
-    plt.xlabel('runtime (ns)')
-    plt.ylabel(r'$f_k - f^*$')
-    plt.title('runtime vs error')
-    if logscale > 0:
-        plt.xscale('log', base=10)
-        if logscale > 1:
-            plt.yscale('log', base=10)
-    plt.show()
+    finish_scatter_plot(xlabel='runtime (ns)', ylabel=r'$f_k - f^*$', title='runtime vs error', logscale=logscale)
 
-def reverse_error_vs_iterations(fk, fstar, xlogscale=False):
-    its = np.array(list(range(len(fk))))
-    maxit = 10_000
-    mits = np.linspace(-10, maxit, maxit*10)
-
-    plt.scatter(mits, 500*np.sqrt(mits), s=4, marker='o', label='exp(k)')
-    plt.scatter(1/(fk - fstar), its, s=4, marker='o', label='1 / error')
-    plt.xlim(1e-4, maxit*2)
-
-    plt.xlabel(r'$(f_k - f^*)^{-1}$')
-    plt.ylabel('Iterations')
-    plt.title('1/error vs iterations')
-
-    if xlogscale:
-        plt.xscale('log', base=10)
-
-    plt.legend()
-    plt.show()
+def reverse_error_vs_iterations(optimizers, fstar, logscale=''):
+    for o in optimizers:
+        fk = o.f_values
+        its = np.array(list(range(len(fk))))
+        plt.scatter(1/(fk - fstar), its, s=4, marker='o', label=str(o))
+    finish_scatter_plot(xlabel=r'$(f_k - f^*)^{-1}$', ylabel='Iterations', title='1/error vs iterations', logscale=logscale)
