@@ -1,6 +1,0 @@
-runtime giudica se hanno tutti gli stessi tempi o meno
-runtime v error log-log
-1/error v iterations (eventualmente 1/error in scala log per evidenzare conv linear)
-
-TO KNOW:
-convex case: null gradient <=> minimum (condiz nec e suff 1 ord per caso convex)

@@ -54,12 +54,6 @@ class LogisticRegression:
         r = sigmoid(r)
         r = self.y * r
         return -np.dot(self.X.T, r) + 2 * self.regularizer_constant * weights # l2 regularizer derived
-    
-    def hessian(self, weights):
-        z = self.X @ weights
-        z = self.y * z
-        z = sigmoid(z) * sigmoid(-z)
-        return self.X.T * z @ self.X
 
     def feature_size(self):
         return self.X.shape[1]
