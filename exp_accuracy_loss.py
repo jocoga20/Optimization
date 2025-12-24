@@ -25,6 +25,6 @@ for dataset in datasets:
 
     for optimizer in optimizers:
         print(f'{optimizer}:')
-        xk = optimizer.descent(x0=x0.copy(), f=lr.loss, g=lr.loss_gradient, eps=1e-10, max_it=1e4)
+        xk = optimizer.descent(x0=x0.copy(), f=lr.loss, g=lr.gradient, eps=1e-10, max_it=1e4)
         fk = optimizer.f_values[-1]
         show_results(xk, fk, lr)

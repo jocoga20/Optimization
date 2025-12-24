@@ -48,12 +48,18 @@ class LogisticRegression:
         z = np.sum(z)
         return z + self.regularizer_constant * np.dot(weights, weights) # l2 regularizer
 
-    def loss_gradient(self, weights):
+    def gradient(self, weights):
         r = np.dot(self.X, weights)
         r = - self.y * r
         r = sigmoid(r)
         r = self.y * r
         return -np.dot(self.X.T, r) + 2 * self.regularizer_constant * weights # l2 regularizer derived
+    
+    def hessian(self, weights):
+        z = self.X @ weights
+        z = self.y * z
+        z = sigmoid(z) * sigmoid(-z)
+        return self.X.T * z @ self.X
 
     def feature_size(self):
         return self.X.shape[1]

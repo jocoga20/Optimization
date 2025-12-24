@@ -20,25 +20,25 @@ for dataset in datasets:
 
     for optimizer in optimizers:
         print(f'{optimizer}:')
-        optimizer.descent(x0=np.zeros_like(x0), f=lr.loss, g=lr.loss_gradient, eps=1e-10, max_it=1e4)
+        optimizer.descent(x0=np.zeros_like(x0), f=lr.loss, g=lr.gradient, eps=1e-10, max_it=1e4)
         print(f'zeros it: {len(optimizer.runtimes)}')
         optimizer.reset()
 
-        optimizer.descent(x0=np.ones_like(x0), f=lr.loss, g=lr.loss_gradient, eps=1e-10, max_it=1e4)
+        optimizer.descent(x0=np.ones_like(x0), f=lr.loss, g=lr.gradient, eps=1e-10, max_it=1e4)
         print(f'ones it: {len(optimizer.runtimes)}')
         optimizer.reset()
 
         dist = 10_000
 
-        optimizer.descent(x0=default_method(x0, distance=dist), f=lr.loss, g=lr.loss_gradient, eps=1e-10, max_it=1e4)
+        optimizer.descent(x0=default_method(x0, distance=dist), f=lr.loss, g=lr.gradient, eps=1e-10, max_it=1e4)
         print(f'default d={dist} it: {len(optimizer.runtimes)}')
         optimizer.reset()
 
-        optimizer.descent(x0=even_method(x0, distance=dist), f=lr.loss, g=lr.loss_gradient, eps=1e-10, max_it=1e4)
+        optimizer.descent(x0=even_method(x0, distance=dist), f=lr.loss, g=lr.gradient, eps=1e-10, max_it=1e4)
         print(f'even d={dist} it: {len(optimizer.runtimes)}')
         optimizer.reset()
 
-        optimizer.descent(x0=odd_method(x0, distance=dist), f=lr.loss, g=lr.loss_gradient, eps=1e-10, max_it=1e4)
+        optimizer.descent(x0=odd_method(x0, distance=dist), f=lr.loss, g=lr.gradient, eps=1e-10, max_it=1e4)
         print(f'odd d={dist} it: {len(optimizer.runtimes)}')
         optimizer.reset()
 
