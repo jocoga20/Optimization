@@ -1,20 +1,30 @@
 import matplotlib.pyplot as plt
-from numpy import array
+import numpy as np
 
-def runtime_vs_error(fk, fstar, runtime):
-    plt.scatter(runtime , fk - fstar, s=4, marker='o')
-    plt.xlabel('runtime (ns)')
-    plt.ylabel(r'$f_k - f^*$')
-    plt.title('runtime vs error')
-#    plt.xscale('log', base=10)
-#    plt.yscale('log', base=10)
+def set_logscale(logscale):
+    if 'x' in logscale:
+        plt.xscale('log', base=10)
+    if 'y' in logscale:
+        plt.yscale('log', base=10)
+
+def finish_scatter_plot(xlabel, ylabel, title, logscale):
+    plt.xlabel(xlabel)
+    plt.ylabel(ylabel)
+    plt.title(title)
+    set_logscale(logscale)
+    plt.legend()
     plt.show()
 
-def reverse_error_vs_iterations(fk, fstar):
-    its = array(list(range(len(fk))))
-    plt.scatter(1/(fk - fstar), its, s=4, marker='o')
-    plt.xlabel(r'$(f_k - f^*)^{-1}$')
-    plt.ylabel('Iterations')
-    plt.title('1/error vs iterations')
-    plt.xscale('log', base=10)
-    plt.show()
+def runtime_vs_error(optimizers, fstar, title='runtime vs error', logscale=''):
+    for o in optimizers:
+        fk = o.f_values
+        runtimes = o.runtimes
+        plt.scatter(runtimes , fk - fstar, s=4, marker='o', label=str(o))
+    finish_scatter_plot(xlabel='runtime (ns)', ylabel=r'$f_k - f^*$', title=title, logscale=logscale)
+
+def inverse_error_vs_iterations(optimizers, fstar, title='1/error vs iterations', logscale=''):
+    for o in optimizers:
+        fk = o.f_values
+        its = np.array(list(range(len(fk))))
+        plt.scatter(1/(fk - fstar), its, s=4, marker='o', label=str(o))
+    finish_scatter_plot(xlabel=r'$(f_k - f^*)^{-1}$', ylabel='Iterations', title=title, logscale=logscale)
