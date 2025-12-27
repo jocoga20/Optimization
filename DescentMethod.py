@@ -13,7 +13,7 @@ class DescentMethod:
     def print_log(self, fx, g2):
         print(f'Loss: {fx}, g2: {g2}')
         
-    def descent(self, x0, f, g, eps, max_it, print_every):
+    def descent(self, x0, f, g, eps, max_it, print_every = None):
         self.t0 = perf_counter()
     
     def parameter_notation(self, parameter):
