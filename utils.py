@@ -1,6 +1,6 @@
 from scipy.optimize import minimize
 import numpy as np
 
-def lbfgsb(regression, x0, tol) -> tuple[np.ndarray, np.generic]:
-    r = minimize(fun=regression.loss, jac=regression.gradient, x0=x0, tol=tol, method='L-BFGS-B')
+def lbfgsb(regression, x0, gtol) -> tuple[np.ndarray, np.generic]:
+    r = minimize(fun=regression.loss, jac=regression.gradient, x0=x0, method='L-BFGS-B', options={'gtol': gtol})
     return r.x, r.fun
