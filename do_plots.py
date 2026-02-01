@@ -12,12 +12,15 @@ opts = [Armijo(.1, .5, .1), HeavyBall(5e-4, .9), Nesterov()]
 
 for ds in os.listdir('datasets'):
     for opt in opts:
+        fs = float('inf')
         opt.load_run(f'runs/{ds}.{opt}')
-    lr = LogisticRegression.load_from_file(f'datasets/{ds}')
-    p = lr.feature_size()
-    xs, fs = lbfgsb(lr, np.zeros(p), 1e-10)
+        fs = min(opt.f_values.min(), fs)
+
     print(fs)
-    inverse_error_vs_iterations(opts, fs, ds, '')
+    for i in range(len(opts)):
+        inverse_error_vs_iterations([opts[i]], fs, 'xy', ds)
 
     for opt in opts:
         opt.reset()
+
+# runtime_vs_error([opts[i]], fs, 'xy', ds)

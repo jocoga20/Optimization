@@ -15,14 +15,14 @@ def finish_scatter_plot(xlabel, ylabel, title, logscale):
     plt.legend()
     plt.show()
 
-def runtime_vs_error(optimizers, fstar, title='runtime vs error', logscale=''):
+def runtime_vs_error(optimizers, fstar, logscale='', title='runtime vs error', ):
     for o in optimizers:
         fk = o.f_values
         runtimes = o.runtimes
         plt.scatter(runtimes , fk - fstar, s=4, marker='o', label=str(o))
     finish_scatter_plot(xlabel='runtime (ns)', ylabel=r'$f_k - f^*$', title=title, logscale=logscale)
 
-def inverse_error_vs_iterations(optimizers, fstar, title='1/error vs iterations', logscale=''):
+def inverse_error_vs_iterations(optimizers, fstar, logscale='', title='1/error vs iterations'):
     for o in optimizers:
         fk = o.f_values
         its = np.array(list(range(len(fk))))
