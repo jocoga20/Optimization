@@ -21,6 +21,12 @@ class LogisticRegression:
     def load_from_url(url, regularizer_constant=1):
         return LogisticRegression(Dataset.load_from_url(url), regularizer_constant)
     
+    def rescale(self, eps=1e-15):
+        m = self.X.min(axis=0)
+        M = self.X.max(axis=0)
+        self.X = (self.X - m) / (M - m + eps)
+        return self
+    
     def inference(self, weights, instance_index):
         """Outputs probabilities of a single element being part of positive class."""
         return sigmoid(np.dot(weights, self.X[instance_index]))
