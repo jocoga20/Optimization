@@ -7,24 +7,28 @@ def set_logscale(logscale):
     if 'y' in logscale:
         plt.yscale('log', base=10)
 
-def finish_scatter_plot(xlabel, ylabel, title, logscale):
+def finish_scatter_plot(xlabel, ylabel, title, logscale, path=None):
     plt.xlabel(xlabel)
     plt.ylabel(ylabel)
     plt.title(title)
     set_logscale(logscale)
     plt.legend()
-    plt.show()
 
-def runtime_vs_error(optimizers, fstar, logscale='', title='runtime vs error', ):
+    if path is None:
+        plt.show()
+    else:
+        plt.savefig(path)
+
+def runtime_vs_error(optimizers, fstar=0, logscale='', title='runtime vs error', path=None):
+    plt.clf()
     for o in optimizers:
-        fk = o.f_values
-        runtimes = o.runtimes
-        plt.scatter(runtimes , fk - fstar, s=4, marker='o', label=str(o))
-    finish_scatter_plot(xlabel='runtime (ns)', ylabel=r'$f_k - f^*$', title=title, logscale=logscale)
+        plt.scatter(o.runtimes , o.f_values - fstar, s=4, marker='o', label=str(o))
+    finish_scatter_plot(xlabel='runtime (ns)', ylabel=r'$f_k - f^*$', title=title, logscale=logscale, path=path)
 
-def inverse_error_vs_iterations(optimizers, fstar, logscale='', title='1/error vs iterations'):
+def inverse_error_vs_iterations(optimizers, fstar=0, logscale='', title='1/error vs iterations', path=None):
+    plt.clf()
     for o in optimizers:
         fk = o.f_values
         its = np.array(list(range(len(fk))))
         plt.scatter(1/(fk - fstar), its, s=4, marker='o', label=str(o))
-    finish_scatter_plot(xlabel=r'$(f_k - f^*)^{-1}$', ylabel='Iterations', title=title, logscale=logscale)
+    finish_scatter_plot(xlabel=r'$(f_k - f^*)^{-1}$', ylabel='Iterations', title=title, logscale=logscale, path=path)
