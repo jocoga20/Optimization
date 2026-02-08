@@ -6,6 +6,7 @@ from Nesterov import Nesterov
 from os import listdir
 from utils import lbfgsb
 import numpy as np
+from config import mydtype
 
 def show_results(xk, fk, lr):
     # lr.accuracy(xk) to see the percentage instead of fraction
@@ -18,7 +19,7 @@ for dataset in datasets:
     print(f'{dataset}:')
     lr = LogisticRegression.load_from_file(f'datasets/{dataset}')
     p = lr.feature_size()
-    x0 = np.ones(p)
+    x0 = np.ones(p, dtype=mydtype)
     print(f'L-BFGS-B:')
     xstar, fstar = lbfgsb(regression=lr, x0=x0, tol=1e-10)
     show_results(xstar, fstar, lr)

@@ -1,5 +1,5 @@
 import numpy as np
-
+from config import mydtype
 from DescentMethod import DescentMethod
 
 class Nesterov(DescentMethod):
@@ -23,7 +23,7 @@ class Nesterov(DescentMethod):
         it = 0
 
         while square(gy) > eps and it < max_it:
-            powj = np.array(1)
+            powj = np.array(1, dtype=mydtype)
             fy = f(y)
             gy = g(y)
             

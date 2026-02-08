@@ -19,11 +19,11 @@ for ds in datasets:
 
     for opt in opts:
         print(opt)
-        opt.descent(x0=np.zeros(p), f=lr.loss, g=lr.gradient, eps=1e-20, max_it=10_000, print_every=2_000)
+        opt.descent(x0=np.zeros(p), f=lr.loss, g=lr.gradient, eps=1e-10, max_it=10_000, print_every=1000)
         fvals.append(min(opt.f_values))
 
-    print(conjgrad)
     _, fs = conjgrad(lr, np.ones(p, dtype=mydtype), 1e-20)
-    print(fs)
+    fvals.append(fs)
+    print(np.array(fvals, dtype=mydtype).argmin())
     print(fvals)
     break
