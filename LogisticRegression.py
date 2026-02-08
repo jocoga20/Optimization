@@ -1,7 +1,6 @@
 import numpy as np
 
 from Dataset import Dataset
-my_dtype = np.double
 
 def sigmoid(x):
     x = np.clip(x, -700, 700)

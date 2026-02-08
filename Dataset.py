@@ -1,6 +1,6 @@
 from urllib.request import urlretrieve
 import numpy as np
-from numpy import double as my_dtype
+from config import mydtype
 
 class Dataset:
     def __init__(self, instance_matrix, targets):
@@ -58,7 +58,7 @@ class Dataset:
 
         matrix = [Dataset.__zero_fill_end_row(row, max_len) for row in matrix]
         
-        return Dataset(np.array(matrix, dtype=my_dtype), np.array(targets, dtype=my_dtype))
+        return Dataset(np.array(matrix, dtype=mydtype), np.array(targets, dtype=mydtype))
     
     @staticmethod
     def load_from_url(url):
