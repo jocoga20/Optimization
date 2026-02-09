@@ -7,6 +7,7 @@ from Nesterov import Nesterov
 from plots import inverse_error_vs_iterations, runtime_vs_error
 from utils import conjgrad, lbfgsb
 import numpy as np
+from config import mydtype
 
 opts = [Armijo(.1, .5, .1), HeavyBall(5e-4, .9), Nesterov()]
 
@@ -16,7 +17,8 @@ for ds in os.listdir('datasets'):
     _, fs = conjgrad(lr, np.zeros(p), 1e-20)
 
     for opt in opts:
-        opt.load_run(f'runs/{ds}.{opt}')
+        opt.descent(x0=np.zeros(p, dtype=mydtype), f=lr.loss, g=lr.gradient, eps=1e-10, max_it=10_000)
+        opt.save_run(f'runs/{ds}.{opt}')
         fs = min(opt.f_values.min(), fs)
     
     runtime_vs_error(opts, fs, 'xy', ds, f'plots/{ds}.rve.png')
