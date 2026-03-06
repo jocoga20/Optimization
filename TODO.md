@@ -1,1 +1,0 @@
-stessi grafici ma f* è il valore migliore

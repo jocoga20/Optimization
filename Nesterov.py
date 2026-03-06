@@ -1,6 +1,7 @@
 import numpy as np
 from config import mydtype
 from DescentMethod import DescentMethod
+from tqdm import tqdm
 
 class Nesterov(DescentMethod):
     def __init__(self):
@@ -22,7 +23,9 @@ class Nesterov(DescentMethod):
 
         it = 0
 
-        while square(gy) > eps and it < max_it:
+        for it in tqdm(range(max_it)):
+            if square(gy) <= eps:
+                break
             powj = np.array(1, dtype=mydtype)
             fy = f(y)
             gy = g(y)
@@ -40,10 +43,11 @@ class Nesterov(DescentMethod):
 
             a0, a1 = a1, a0
             x0, x1 = x1, x0 
-            
-            it += 1
 
         return y
+    
+    def simple_name(self):
+        return 'NAG'
     
     def __str__(self):
         return f'NAG'

@@ -28,9 +28,9 @@ class DescentMethod:
         self.runtimes = []
     
     def save_run(self, path):
-        np.save(path+'.fv.npy', self.f_values, allow_pickle=False)
-        np.save(path+'.rt.npy', self.runtimes, allow_pickle=False)
+        np.save(path+'.fvalues.npy', self.f_values, allow_pickle=False)
+        np.save(path+'.runtimes.npy', self.runtimes, allow_pickle=False)
     
     def load_run(self, path):
-        self.f_values = np.load(path+'.fv.npy', allow_pickle=False)
-        self.runtimes = np.load(path+'.rt.npy', allow_pickle=False)
+        self.f_values = np.load(path+'.fvalues.npy', allow_pickle=False)
+        self.runtimes = np.load(path+'.runtimes.npy', allow_pickle=False)

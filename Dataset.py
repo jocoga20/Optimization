@@ -69,9 +69,6 @@ class Dataset:
     def load_from_file(filename):
         return Dataset.__file_to_dataset(filename)
     
-    def feature_number(self):
-        return self.instance_matrix.shape[1]
-
     def normalize_columns(self):
         m, M = self.instance_matrix.min(axis=0), self.instance_matrix.max(axis=0)
         self.instance_matrix = (self.instance_matrix - m) / (M - m) # broadcast over columns

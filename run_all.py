@@ -2,7 +2,6 @@ import numpy as np
 from Armijo import Armijo
 from HeavyBall import HeavyBall
 from Nesterov import Nesterov
-import os
 from LogisticRegression import LogisticRegression
 from starting_points import even_method
 from utils import conjgrad, lbfgsb
@@ -19,11 +18,10 @@ for ds in datasets:
 
     for opt in opts:
         print(opt)
-        opt.descent(x0=np.zeros(p), f=lr.loss, g=lr.gradient, eps=1e-10, max_it=10_000, print_every=1000)
-        fvals.append(min(opt.f_values))
+        opt.descent(x0=np.zeros(p), f=lr.loss, g=lr.gradient, eps=1e-10, max_it=10_000, print_every=None)
+        opt.save_run(f'runs/{ds}.{opt.simple_name()}')
 
     _, fs = conjgrad(lr, np.ones(p, dtype=mydtype), 1e-20)
     fvals.append(fs)
     print(np.array(fvals, dtype=mydtype).argmin())
     print(fvals)
-    break

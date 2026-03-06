@@ -1,5 +1,5 @@
 import numpy as np
-
+from tqdm import tqdm
 from DescentMethod import DescentMethod
 
 class Armijo(DescentMethod):
@@ -16,7 +16,9 @@ class Armijo(DescentMethod):
         g2 = np.dot(gx, gx)
         it = 0
 
-        while g2 > eps and it < max_it:
+        for it in tqdm(range(max_it)):
+            if g2 <= eps:
+                break
             alpha = self.init_step
             fx1 = f(x0 - alpha * gx)
 
@@ -30,9 +32,11 @@ class Armijo(DescentMethod):
             gx = g(x0)
             g2 = np.dot(gx, gx)
             self.after_save(print_every, it, fx, g2)
-            it += 1
         
         return x0
     
+    def simple_name(self):
+        return 'AGD'
+
     def __str__(self):
         return f'AGD(a={self.init_step}, sr={self.shrink_factor}, sl={self.slope})'
