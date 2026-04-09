@@ -1,39 +1,35 @@
 import numpy as np
 from config import mydtype
 from DescentMethod import DescentMethod
-from tqdm import tqdm
 
 class Nesterov(DescentMethod):
     def __init__(self):
         super().__init__()
 
-    def descent(self, x0, f, g, eps, max_it, print_every = None):
-        super().descent(x0, f, g, eps, max_it, print_every)
-        square = lambda x: np.dot(x, x)
-        norm2 = lambda x: np.sqrt(square(x))
+    def descent(self, x0, f, g, eps, max_it, print_every = None, tqdm = False):
+        super().descent(x0, f, g, eps, max_it, print_every, tqdm)
         
         y = x0
         fy = f(x0)
-        
         z = y + 1
 
         a0 = 1
         gy = g(y)
-        alpha = norm2(y - z) / norm2(gy - g(z))
+        alpha = np.linalg.norm(y - z) / np.linalg.norm(gy - g(z))
+        g2 = np.dot(gy, gy)
 
-        it = 0
-
-        for it in tqdm(range(max_it)):
-            if square(gy) <= eps:
+        for it in self.get_iterator(max_it):
+            if g2 <= eps:
                 break
             powj = np.array(1, dtype=mydtype)
             fy = f(y)
             gy = g(y)
+            g2 = np.dot(gy, gy)
             
             self.save_f(fy)
-            self.after_save(print_every, it, fy, square(gy))
+            self.after_save(print_every, it, fy, g2**0.5)
 
-            while fy - f(y - alpha * gy / powj) < alpha * square(gy) / powj / 2:
+            while fy - f(y - alpha * gy / powj) < alpha * g2 / powj / 2:
                 powj *= 2
 
             alpha /= powj

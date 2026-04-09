@@ -1,5 +1,4 @@
 import numpy as np
-from tqdm import tqdm
 from DescentMethod import DescentMethod
 
 class HeavyBall(DescentMethod):
@@ -8,15 +7,14 @@ class HeavyBall(DescentMethod):
         self.alpha = alpha
         self.beta = beta
 
-    def descent(self, x0, f, g, eps, max_it, print_every = None):
-        super().descent(x0, f, g, eps, max_it, print_every)
+    def descent(self, x0, f, g, eps, max_it, print_every = None, tqdm = False):
+        super().descent(x0, f, g, eps, max_it, print_every, tqdm)
         gx = g(x0)
         x1 = x0 - self.alpha * gx
-        g2 = np.dot(gx, gx)
-        it = 0
+        gn = np.linalg.norm(gx)
 
-        for it in tqdm(range(max_it)):
-            if g2 <= eps:
+        for it in self.get_iterator(max_it):
+            if gn <= eps:
                 break
             x0 = x1 - self.alpha * g(x1) + self.beta * (x1 - x0)
             x1, x0 = x0, x1
@@ -24,8 +22,8 @@ class HeavyBall(DescentMethod):
             fx = f(x1)
             self.save_f(fx)
             gx = g(x1)
-            g2 = np.dot(gx, gx)
-            self.after_save(print_every, it, fx, g2)
+            gn = np.linalg.norm(gx)
+            self.after_save(print_every, it, fx, gn)
 
         return x1
     

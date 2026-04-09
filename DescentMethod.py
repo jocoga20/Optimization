@@ -1,5 +1,6 @@
 from time import perf_counter
 import numpy as np
+from tqdm import tqdm
 
 class DescentMethod:
     def __init__(self):
@@ -13,8 +14,9 @@ class DescentMethod:
     def print_log(self, fx, g2):
         print(f'Loss: {fx}, g2: {g2}')
         
-    def descent(self, x0, f, g, eps, max_it, print_every = None):
+    def descent(self, x0, f, g, eps, max_it, print_every = None, tqdm = False):
         self.t0 = perf_counter()
+        self.tqdm = tqdm
     
     def parameter_notation(self, parameter):
         return format(str(parameter), 'e')
@@ -34,3 +36,8 @@ class DescentMethod:
     def load_run(self, path):
         self.f_values = np.load(path+'.fvalues.npy', allow_pickle=False)
         self.runtimes = np.load(path+'.runtimes.npy', allow_pickle=False)
+    
+    def get_iterator(self, max_it):
+        if self.tqdm:
+            return tqdm(range(max_it))
+        return range(max_it)

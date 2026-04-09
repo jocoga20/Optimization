@@ -1,5 +1,4 @@
 import numpy as np
-from tqdm import tqdm
 from DescentMethod import DescentMethod
 
 class Armijo(DescentMethod):
@@ -9,20 +8,20 @@ class Armijo(DescentMethod):
         self.shrink_factor = shrink_factor
         self.slope = slope
 
-    def descent(self, x0, f, g, eps, max_it, print_every = None):
-        super().descent(x0, f, g, eps, max_it, print_every)
+    def descent(self, x0, f, g, eps, max_it, print_every = None, tqdm = False):
+        super().descent(x0, f, g, eps, max_it, print_every, tqdm)
         fx = f(x0)
         gx = g(x0)
-        g2 = np.dot(gx, gx)
-        it = 0
+        gn = np.linalg.norm(gx)
 
-        for it in tqdm(range(max_it)):
-            if g2 <= eps:
+        for it in self.get_iterator(max_it):
+            if gn <= eps:
                 break
+            
             alpha = self.init_step
             fx1 = f(x0 - alpha * gx)
 
-            while fx1 > fx - self.slope * alpha * g2:
+            while fx1 > fx - self.slope * alpha * gn:
                 alpha *= self.shrink_factor
                 fx1 = f(x0 - alpha * gx)
 
@@ -30,8 +29,8 @@ class Armijo(DescentMethod):
             x0 -= alpha * gx
             fx = fx1
             gx = g(x0)
-            g2 = np.dot(gx, gx)
-            self.after_save(print_every, it, fx, g2)
+            gn = np.dot(gx, gx)
+            self.after_save(print_every, it, fx, gn)
         
         return x0
     
