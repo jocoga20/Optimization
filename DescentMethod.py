@@ -38,6 +38,7 @@ class DescentMethod:
         self.runtimes = np.load(path+'.runtimes.npy', allow_pickle=False)
     
     def get_iterator(self, max_it):
+        iterator = range(int(max_it))
         if self.tqdm:
-            return tqdm(range(max_it))
-        return range(max_it)
+            iterator = tqdm(iterator)
+        return iterator

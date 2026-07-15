@@ -1,15 +1,17 @@
 import numpy as np
-
+from config import mydtype
 from Dataset import Dataset
 
+def cexp(x):
+    return np.exp(np.clip(x, -700, 700))
+
 def sigmoid(x):
-    x = np.clip(x, -700, 700)
-    return 1 / (1 + np.exp(-x))
-    
+    return 1 / (1 + cexp(-x))
+
 class LogisticRegression:
     def __init__(self, dataset, regularizer_constant=1):
-        self.X = dataset.instance_matrix
-        self.y = dataset.targets
+        self.X = dataset.X
+        self.y = dataset.y
         self.regularizer_constant = regularizer_constant
     
     @staticmethod
@@ -19,12 +21,6 @@ class LogisticRegression:
     @staticmethod
     def load_from_url(url, regularizer_constant=1):
         return LogisticRegression(Dataset.load_from_url(url), regularizer_constant)
-    
-    def rescale(self, eps=1e-15):
-        m = self.X.min(axis=0)
-        M = self.X.max(axis=0)
-        self.X = (self.X - m) / (M - m + eps)
-        return self
     
     def inference(self, weights, instance_index):
         """Outputs probabilities of a single element being part of positive class."""
@@ -47,7 +43,7 @@ class LogisticRegression:
         z = np.dot(self.X, weights)
         z = -self.y * z
         z = np.clip(z, -700, 700)
-        z = np.exp(z)
+        z = cexp(z)
         z = z + 1
         z = np.log(z)
         z = np.sum(z)
