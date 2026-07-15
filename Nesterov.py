@@ -29,7 +29,10 @@ class Nesterov(DescentMethod):
             self.save_f(fy)
             self.after_save(print_every, it, fy, g2**0.5)
 
-            while fy - f(y - alpha * gy / powj) < alpha * g2 / powj / 2:
+    
+            for _ in range(62):         # avoids powj overflow (float64)
+                if fy - f(y - alpha * gy / powj) >= alpha * g2 / powj / 2:
+                    break
                 powj *= 2
 
             alpha /= powj

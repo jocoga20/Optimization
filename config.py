@@ -1,1 +1,1 @@
-from numpy import float128 as mydtype
+from numpy import float64 as mydtype
