@@ -47,5 +47,6 @@ for dataset in datasets:
             optimizer.save_run(f'{prefix}.o.log')
             optimizer.reset()
     runtime_vs_error(optimizers, fstar, logscale='xy', path=f'rve.{dataset}.svg')
+    inverse_error_vs_iterations(optimizers, fstar, logscale='xy', path=f'inv.{dataset}.svg')
     for o in optimizers:
         o.reset()
