@@ -18,7 +18,7 @@ for ds in dss:
 
     for opt in opts:
         print(opt.simple_name())
-        opt.descent(x0=np.zeros(p, mydtype), f=lr.loss, g=lr.gradient, eps=1e-4, max_it=2_000, tqdm=True)
+        opt.descent(x0=np.zeros(p, mydtype), f=lr.loss, g=lr.gradient, gtol=1e-4, max_it=2_000, tqdm=True)
         fs = min(min(opt.f_values), fs)
     
     _, fm = conjgrad(regression=lr, x0=np.zeros(p, mydtype), gtol=1e-10)

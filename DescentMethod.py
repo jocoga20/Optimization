@@ -14,7 +14,7 @@ class DescentMethod:
     def print_log(self, fx, g2):
         print(f'Loss: {fx}, g2: {g2}')
         
-    def descent(self, x0, f, g, eps, max_it, print_every = None, tqdm = False):
+    def descent(self, x0, f, g, gtol, max_it, print_every = None, tqdm = False):
         self.t0 = perf_counter()
         self.tqdm = tqdm
     
