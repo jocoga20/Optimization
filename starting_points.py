@@ -24,4 +24,4 @@ def random_method(x0, distance, seed=42):
     p = x0.shape[0]
     rng = np.random.default_rng(seed)
     dx = rng.random(p, dtype=mydtype)
-    return x0 + dx / np.linalg.norm(dx) * distance
+    return x0 + dx / np.linalg.norm(dx, 2) * distance

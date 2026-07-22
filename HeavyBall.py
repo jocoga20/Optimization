@@ -7,11 +7,11 @@ class HeavyBall(DescentMethod):
         self.alpha = alpha
         self.beta = beta
 
-    def descent(self, x0, f, g, gtol, max_it, print_every = None, tqdm = False):
-        super().descent(x0, f, g, gtol, max_it, print_every, tqdm)
+    def descent(self, x0, f, g, gtol, max_it, print_every = None, pbar = False):
+        super().descent(x0, f, g, gtol, max_it, print_every, pbar)
         gx = g(x0)
         x1 = x0 - self.alpha * gx
-        gn = np.linalg.norm(gx)
+        gn = np.linalg.norm(gx, 2)
 
         for it in self.get_iterator(max_it):
             if gn <= gtol:
@@ -21,10 +21,11 @@ class HeavyBall(DescentMethod):
             
             fx = f(x1)
             gx = g(x1)
-            gn = np.linalg.norm(gx)
+            gn = np.linalg.norm(gx, 2)
             self.save_f(fx)
             self.after_save(print_every, it, fx, gn)
 
+        print(f'last gtol: {gn}')
         return x1
     
     def simple_name(self):

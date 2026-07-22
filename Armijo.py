@@ -8,11 +8,11 @@ class Armijo(DescentMethod):
         self.shrink_factor = shrink_factor
         self.slope = slope
 
-    def descent(self, x0, f, g, gtol, max_it, print_every = None, tqdm = False):
-        super().descent(x0, f, g, gtol, max_it, print_every, tqdm)
+    def descent(self, x0, f, g, gtol, max_it, print_every = None, pbar = False):
+        super().descent(x0, f, g, gtol, max_it, print_every, pbar)
         fx = f(x0)
         gx = g(x0)
-        gn = np.linalg.norm(gx)
+        gn = np.linalg.norm(gx, 2)
 
         for it in self.get_iterator(max_it):
             if gn <= gtol:
@@ -28,10 +28,12 @@ class Armijo(DescentMethod):
             x0 -= alpha * gx
             fx = fx1
             gx = g(x0)
-            gn = np.linalg.norm(gx)
+            gn = np.linalg.norm(gx, 2)
             self.save_f(fx)
             self.after_save(print_every, it, fx, gn)
         
+        print(f'last gtol: {gn}')
+
         return x0
     
     def simple_name(self):
