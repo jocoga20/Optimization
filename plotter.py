@@ -18,34 +18,37 @@ def all_unique(values):
 def load_run(filepath):
     return np.load(filepath, allow_pickle=False)
 
-optims = [Nesterov()]
-for dsname in ['a3a', 'colon-cancer', 'ionosphere', 'phishing']:
-    lr = LogisticRegression(Dataset.load_from_file(f'datasets/{dsname}'))
-    p = lr.feature_size()
-    xs, fs = conjgrad(regression=lr, x0=np.ones(p, dtype=mydtype), gtol=1e-20)
-    best_optim = 'CG'
-    print(f'ACC: {lr.accuracy(xs)*100}')
-    x0 = even_method(xs, 10)
+#optims = [Armijo(1e-2, .1, .1), Armijo(1e-3, .1, .1), Armijo(1e-4, .1, .1)]
+optims = [Armijo(1e-3, .1, .1), HeavyBall(1e-3, .5), Nesterov()]
+names = ['a3a', 'colon-cancer', 'ionosphere', 'phishing']
 
-    print(dsname)
-    for opt in optims:
-        print(opt.simple_name())
-        if False:
-            opt.load_run(f'runs/{dsname}.{opt.simple_name()}')
-        else:
-            xn = opt.descent(x0=x0, f=lr.loss, g=lr.gradient, gtol=1e-20, max_it=1e5, pbar=True)
-            print(f'ACC: {lr.accuracy(xn)*100}')
+for dsname in names:
+    for lam in [0, 10]:
+        lr = LogisticRegression(Dataset.load_from_file(f'datasets/{dsname}'), lam)
+        p = lr.feature_size()
+        xs, fs = conjgrad(regression=lr, x0=np.ones(p, dtype=mydtype), gtol=1e-20)
+        best_optim = 'CG'
+        print(f'ACC: {lr.accuracy(xs)*100}')
+        x0 = np.zeros(p)
+        print(dsname)
+        for opt in optims:
+            print(opt.simple_name())
+            if False:
+                opt.load_run(f'runs/{dsname}.{opt.simple_name()}')
+            else:
+                xn = opt.descent(x0=x0, f=lr.loss, g=lr.gradient, gtol=1e-20, max_it=1e5, pbar=True)
+                print(f'ACC: {lr.accuracy(xn)*100}')
+                
+            min_opt = min(opt.f_values)
             
-        min_opt = min(opt.f_values)
-        
-        if min_opt < fs:
-            fs = min_opt
-            best_optim = opt.simple_name()
+            if min_opt < fs:
+                fs = min_opt
+                best_optim = opt.simple_name()
 
-    if True:
-        print(best_optim, fs)
-        runtime_vs_error(optims, fs - 1e-12, logscale='xy', path=f'plots/rve.{dsname}.svg')
-        inverse_error_vs_iterations(optims, fs - 1e-12, logscale='xy', path=f'plots/iei.{dsname}.svg')
+        if True:
+            runtime_vs_error(optims, fs - 1e-12, logscale='xy', path=f'plots/{dsname}.{lam}.pdf', title=(dsname + r' $\lambda$ = ' + str(lam)))
+            #inverse_error_vs_iterations(optims, fs - 1e-12, logscale='xy', path=f'plots/iei.{dsname}.svg')
+
 
 
     for opt in optims:
