@@ -21,7 +21,7 @@ def load_run(filepath):
 #optims = [Armijo(1e-2, .1, .1), Armijo(1e-3, .1, .1), Armijo(1e-4, .1, .1)]
 optims = [Armijo(1e-3, .1, .1), HeavyBall(1e-3, .5), Nesterov()]
 names = ['a3a', 'colon-cancer', 'ionosphere', 'phishing']
-
+ext = 'jpg'
 for dsname in names:
     for lam in [0, 10]:
         lr = LogisticRegression(Dataset.load_from_file(f'datasets/{dsname}'), lam)
@@ -46,10 +46,10 @@ for dsname in names:
                 best_optim = opt.simple_name()
 
         if True:
-            runtime_vs_error(optims, fs - 1e-12, logscale='xy', path=f'plots/{dsname}.{lam}.pdf', title=(dsname + r' $\lambda$ = ' + str(lam)))
-            #inverse_error_vs_iterations(optims, fs - 1e-12, logscale='xy', path=f'plots/iei.{dsname}.svg')
+            runtime_vs_error(optims, fs - 1e-12, logscale='xy', path=f'plots/rve.{dsname}.{lam}.xy.{ext}', title=(dsname + r' $\lambda$ = ' + str(lam)))
+            inverse_error_vs_iterations(optims, fs - 1e-12, logscale='xy', path=f'plots/iei.{dsname}.{lam}.xy.{ext}')
+            inverse_error_vs_iterations(optims, fs - 1e-12, logscale='x', path=f'plots/iei.{dsname}.{lam}.x.{ext}')
+            inverse_error_vs_iterations(optims, fs - 1e-12, logscale='y', path=f'plots/iei.{dsname}.{lam}.y.{ext}')
 
-
-
-    for opt in optims:
-        opt.reset()
+        for opt in optims:
+            opt.reset()
