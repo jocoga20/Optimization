@@ -39,22 +39,22 @@ class LogisticRegression:
     def accuracy_fraction(self, weights):
         return f'{int(self.__count_corrects(weights))} / {self.X.shape[0]}'
 
-    def loss(self, weights):
-        z = np.dot(self.X, weights)
-        z = -self.y * z
-        z = np.clip(z, -700, 700)
-        z = cexp(z)
-        z = z + 1
-        z = np.log(z)
-        z = np.sum(z)
-        return z + self.regularizer_constant * np.dot(weights, weights) # l2 regularizer
+    def loss(self, weights, separate_loss=False):
+        z = -self.y * np.dot(self.X, weights)
+        z = np.logaddexp(0, z)
+        z = np.mean(z)
+        if separate_loss:
+            return z, self.regularizer_constant * np.dot(weights, weights)
+        else:
+            return z + self.regularizer_constant * np.dot(weights, weights)
 
     def gradient(self, weights):
         r = np.dot(self.X, weights)
-        r = - self.y * r
+        r = -self.y * r
         r = sigmoid(r)
         r = self.y * r
-        return -np.dot(self.X.T, r) + 2 * self.regularizer_constant * weights # l2 regularizer derived
+
+        return -np.dot(self.X.T, r) / self.X.shape[0] + 2 * self.regularizer_constant * weights
 
     def feature_size(self):
         return self.X.shape[1]
