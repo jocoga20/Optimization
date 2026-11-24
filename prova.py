@@ -1,14 +1,19 @@
 import numpy as np
+from tqdm import tqdm
 
-from Armijo import Armijo
 from LogisticRegression import LogisticRegression
 from utils import conjgrad
 from config import mydtype
+import pandas as pd
 
-for ds in ['datasets/a3a', 'datasets/colon-cancer', 'datasets/ionosphere', 'datasets/phishing']:
-    lr = LogisticRegression.load_from_file(ds, regularizer_constat=1e-5)
+reg_consts = [10**i for i in range(0, -7, -1)] + [0]
+data = []
+for ds in tqdm(['datasets/a3a', 'datasets/ionosphere', 'datasets/colon-cancer', 'datasets/phishing']):
+    lr = LogisticRegression.load_from_file(ds).standard_scaling()
     p = lr.feature_size()
-    xs, fs = conjgrad(regression=lr, x0=np.zeros(p, dtype=mydtype), gtol=1e-16)
-    print(ds)
-    print(lr.accuracy(xs))
-    print(lr.loss(xs, separate_loss=True), end='\n\n')
+    for rc in reg_consts:
+        lr.regularizer_constant = rc
+        xs, fs = conjgrad(regression=lr, x0=np.zeros(p, dtype=mydtype), gtol=1e-10)
+        data.append({'dataset': ds, 'loss': lr.loss_separated(xs)[0], 'accuracy': lr.accuracy(xs), 'lambda': rc})
+
+pd.DataFrame(data).to_csv('result_rc.csv', index=False)

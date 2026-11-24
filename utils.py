@@ -2,11 +2,14 @@ from scipy.optimize import minimize
 import numpy as np
 from LogisticRegression import LogisticRegression
 
-def lbfgsb(regression: LogisticRegression, x0, gtol) -> tuple[np.ndarray, np.generic]:
+def lbfgsb(regression: LogisticRegression, x0: np.array, gtol: float, show_actual_gtol: bool = False) -> tuple[np.ndarray, np.generic]:
     r = minimize(fun=regression.loss, jac=regression.gradient, x0=x0, method='L-BFGS-B', options={'gtol': gtol})
+    if show_actual_gtol:
+        print(f'actual gtol: {np.linalg.norm(r.jac, 2)}')
     return r.x, r.fun
 
-def conjgrad(regression: LogisticRegression, x0, gtol) -> tuple[np.ndarray, np.generic]:
+def conjgrad(regression: LogisticRegression, x0: np.array, gtol: float, show_actual_gtol: bool = False) -> tuple[np.ndarray, np.generic]:
     r = minimize(fun=regression.loss, jac=regression.gradient, x0=x0, method='CG', options={'gtol': gtol, 'norm': 2})
-    print(f'CG gtol: {np.linalg.norm(r.jac, 2)}')
+    if show_actual_gtol:
+        print(f'actual gtol: {np.linalg.norm(r.jac, 2)}')
     return r.x, r.fun
