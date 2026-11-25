@@ -16,7 +16,6 @@ for path in ['datasets/a3a', 'datasets/colon-cancer', 'datasets/ionosphere', 'da
     for rc in tqdm([10**i for i in range(-16, 1, 1)] + [0]):
         lr.regularizer_constant = rc
         r = conjgrad(lr, np.zeros(p, dtype=mydtype), gtol=1e-10)
-        print(r)
         loss, reg = lr.loss_separated(r.x)
         row = {
             "dataset": path,
