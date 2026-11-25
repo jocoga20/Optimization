@@ -6,7 +6,7 @@ from utils import conjgrad
 from config import mydtype
 import pandas as pd
 
-reg_consts = [10**i for i in range(0, -7, -1)] + [0]
+reg_consts = np.linspace(0, 1, num=10)
 data = []
 for ds in tqdm(['datasets/a3a', 'datasets/ionosphere', 'datasets/colon-cancer', 'datasets/phishing']):
     lr = LogisticRegression.load_from_file(ds).standard_scaling()
