@@ -11,7 +11,6 @@ rows = []
 for path in ['datasets/a3a', 'datasets/colon-cancer', 'datasets/ionosphere', 'datasets/phishing']:
     lr = LogisticRegression.load_from_file(path).remove_constant_columns().standard_scaling()
     p = lr.feature_size()
-    print(p)
 
     for rc in tqdm([10**i for i in range(-16, 1, 1)] + [0]):
         lr.regularizer_constant = rc
@@ -43,6 +42,10 @@ for path in ['datasets/a3a', 'datasets/colon-cancer', 'datasets/ionosphere', 'da
             "reg": reg,
             "tot_loss": loss + reg,
             "lambda": rc,
+            "it": r.nit,
+            "success": r.success,
+            "msg": r.message,
+            "g2": np.linalg.norm(r.jac, ord=2)
         }
 
         rows.append(row)
