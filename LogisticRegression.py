@@ -1,6 +1,6 @@
 import numpy as np
 from config import mydtype
-from Dataset import Dataset
+from sklearn.datasets import load_svmlight_file
 
 def cexp(x):
     return np.exp(np.clip(x, -700, 700))
@@ -9,18 +9,16 @@ def sigmoid(x):
     return 1 / (1 + cexp(-x))
 
 class LogisticRegression:
-    def __init__(self, dataset, regularizer_constant=1):
-        self.X = dataset.X
-        self.y = dataset.y
+    def __init__(self, X: np.array, y: np.array, regularizer_constant: float = 1):
+        self.X = X
+        self.y = y
         self.regularizer_constant = regularizer_constant
     
     @staticmethod
-    def load_from_file(dataset_name, regularizer_constat=1):
-        return LogisticRegression(Dataset.load_from_file(dataset_name), regularizer_constat)
-    
-    @staticmethod
-    def load_from_url(url, regularizer_constant=1):
-        return LogisticRegression(Dataset.load_from_url(url), regularizer_constant)
+    def load_from_file(path: str, regularizer_constat=1):
+        X, y = load_svmlight_file(path, dtype=mydtype)
+        X = X.toarray()
+        return LogisticRegression(X, y, regularizer_constat)
     
     def inference(self, weights, instance_index):
         """Outputs probabilities of a single element being part of positive class."""
@@ -61,4 +59,9 @@ class LogisticRegression:
         d = self.X.std(axis=0)
         d = np.where(d == 0, 1., d)
         self.X = (self.X - m) / d
+        return self
+
+    def remove_constant_columns(self):
+        mask = (self.X != self.X[0]).any(axis=0)
+        self.X = self.X[:, mask]
         return self
