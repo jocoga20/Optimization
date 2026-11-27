@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from DescentMethod import DescentMethod
+from optimizers import DescentMethod
 
 def set_logscale(logscale):
     if 'x' in logscale:
@@ -27,12 +27,12 @@ def finish_scatter_plot(xlabel, ylabel, title, logscale, path=None):
 def runtime_vs_error(optimizers: list[DescentMethod], fstar=0., logscale='', title='runtime vs error', path=None):
     plt.clf()
     for o in optimizers:
-        plt.scatter(list(range(len(o.f_values))), np.array(o.f_values) - fstar, s=2, marker='o', label=str(o))
+        plt.scatter(list(range(len(o.fks))), np.array(o.fks) - fstar, s=2, marker='o', label=str(o))
     finish_scatter_plot(xlabel='runtime (ns)', ylabel=r'$f_k - f^*$', title=title, logscale=logscale, path=path)
 
 def inverse_error_vs_iterations(optimizers: list[DescentMethod], fstar=0., logscale='', title='1/error vs iterations', path=None):
     plt.clf()
     for o in optimizers:
-        fk = np.array(o.f_values)
+        fk = np.array(o.fks)
         plt.scatter(1 / (fk - fstar), np.arange(len(fk)), s=2, marker='o', label=str(o))
     finish_scatter_plot(xlabel=r'$(f_k - f^*)^{-1}$', ylabel='Iterations', title=title, logscale=logscale, path=path)
