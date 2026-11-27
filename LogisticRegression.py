@@ -1,5 +1,5 @@
 import numpy as np
-from config import mydtype
+from config import MY_DTYPE
 from sklearn.datasets import load_svmlight_file
 
 def cexp(x):
@@ -16,7 +16,7 @@ class LogisticRegression:
     
     @staticmethod
     def load_from_file(path: str, regularizer_constat=1):
-        X, y = load_svmlight_file(path, dtype=mydtype)
+        X, y = load_svmlight_file(path, dtype=MY_DTYPE)
         X = X.toarray()
         return LogisticRegression(X, y, regularizer_constat)
     
