@@ -1,6 +1,6 @@
 import numpy as np
 from time import perf_counter
-import tqdm
+from tqdm import tqdm
 from config import MY_DTYPE
 
 class DescentMethod:
@@ -78,8 +78,6 @@ class Armijo(DescentMethod):
             self.record_iteration(x0, fx)
             self.after_save(print_every, it, fx, gn)
         
-        print(f'last gtol: {gn}')
-
         return x0
     
     def simple_name(self):
@@ -112,7 +110,6 @@ class HeavyBall(DescentMethod):
             self.record_iteration(x1, fx)
             self.after_save(print_every, it, fx, gn)
 
-        print(f'last gtol: {gn}')
         return x1
     
     def simple_name(self):
@@ -160,8 +157,6 @@ class Nesterov(DescentMethod):
 
             self.record_iteration(y, fy)
             self.after_save(print_every, it, fy, g2**0.5)
-        
-        print(f'last gtol: {g2**0.5}')
 
         return y
     

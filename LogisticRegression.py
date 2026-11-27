@@ -61,6 +61,16 @@ class LogisticRegression:
         self.X = (self.X - m) / d
         return self
 
+    def min_max_scaling(self):
+        m = self.X.min(axis=0)
+        M = self.X.max(axis=0)
+        self.X = (self.X - m) / (M - m)
+        return self
+
+    def row_norm(self):
+        self.X /= np.linalg.norm(self.X, axis=1, keepdims=True)
+        return self
+
     def remove_constant_columns(self):
         mask = (self.X != self.X[0]).any(axis=0)
         self.X = self.X[:, mask]
