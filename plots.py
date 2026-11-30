@@ -24,11 +24,20 @@ def finish_scatter_plot(xlabel, ylabel, title, logscale, path=None):
         plt.savefig(path)
 
 
-def runtime_vs_error(optimizers: list[DescentMethod], fstar=0., logscale='', title='runtime vs error', path=None):
+def runtime_vs_error(
+    optimizers: list[DescentMethod],
+    fstar=0.,
+    logscale='',
+    title='runtime vs error',
+    path=None,
+    iterations: bool = False,
+    xlabel: str = 'runtime (ns)',
+    ylabel: str = r'$f_k - f^*$'
+):
     plt.clf()
     for o in optimizers:
-        plt.scatter(list(range(len(o.fks))), np.array(o.fks) - fstar, s=2, marker='o', label=str(o))
-    finish_scatter_plot(xlabel='runtime (ns)', ylabel=r'$f_k - f^*$', title=title, logscale=logscale, path=path)
+        plt.scatter(list(range(len(o.fks))) if iterations else o.runtimes, np.array(o.fks) - fstar, s=2, marker='o', label=str(o))
+    finish_scatter_plot(xlabel='k' if iterations else xlabel, ylabel=ylabel, title=title, logscale=logscale, path=path)
 
 def inverse_error_vs_iterations(optimizers: list[DescentMethod], fstar=0., logscale='', title='1/error vs iterations', path=None):
     plt.clf()

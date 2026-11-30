@@ -9,20 +9,23 @@ def sigmoid(x):
     return 1 / (1 + cexp(-x))
 
 class LogisticRegression:
-    def __init__(self, X: np.array, y: np.array, regularizer_constant: float = 1):
+    def __init__(self, X: np.array, y: np.array, lambda_: float):
         self.X = X
         self.y = y
-        self.regularizer_constant = regularizer_constant
+        self.lambda_ = lambda_
     
     @staticmethod
-    def load_from_file(path: str, regularizer_constat=1):
+    def load_from_file(path: str, lambda_: float):
         X, y = load_svmlight_file(path, dtype=MY_DTYPE)
         X = X.toarray()
-        return LogisticRegression(X, y, regularizer_constat)
+        return LogisticRegression(X, y, lambda_)
     
-    def inference(self, weights, instance_index):
-        """Outputs probabilities of a single element being part of positive class."""
-        return sigmoid(np.dot(weights, self.X[instance_index]))
+    def inference(self, weights: np.array, indices: list = None):
+        """Outputs probabilities of the corresponding instances (specified with indices) being part of positive class."""
+        if indices:
+            return sigmoid(self.X[indices] @ weights)
+        
+        return sigmoid(self.X @ weights)
     
     def __count_corrects(self, weights):
         preds = sigmoid(np.dot(self.X, weights))
@@ -31,25 +34,25 @@ class LogisticRegression:
         preds = np.abs((preds + self.y))/2
         return np.sum(preds)
 
-    def accuracy(self, weights):
+    def accuracy(self, weights: np.array):
         return self.__count_corrects(weights) / self.X.shape[0]
     
-    def accuracy_fraction(self, weights):
+    def accuracy_fraction(self, weights: np.array):
         return f'{int(self.__count_corrects(weights))} / {self.X.shape[0]}'
 
-    def loss_separated(self, weights):
+    def loss_separated(self, weights: np.array):
         z = -self.y * np.dot(self.X, weights)
         z = np.logaddexp(0, z)          # for numerical stability
         z = np.mean(z)
-        return z, self.regularizer_constant * np.dot(weights, weights)
+        return z, self.lambda_ * np.dot(weights, weights)
     
-    def loss(self, weights):
+    def loss(self, weights: np.array):
         return sum(self.loss_separated(weights))
 
-    def gradient(self, weights):
+    def gradient(self, weights: np.array):
         r = -self.y * np.dot(self.X, weights)
         r = -self.y * sigmoid(r)
-        return np.dot(self.X.T, r) / self.X.shape[0] + 2 * self.regularizer_constant * weights
+        return np.dot(self.X.T, r) / self.X.shape[0] + 2 * self.lambda_ * weights
 
     def feature_size(self):
         return self.X.shape[1]
