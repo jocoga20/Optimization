@@ -21,16 +21,16 @@ class LogisticRegression:
         return LogisticRegression(X, y, lambda_)
     
     def inference(self, weights: np.array, indices: list = None):
-        """Outputs probabilities of the corresponding instances (specified with indices) being part of positive class."""
+        """
+        Probabilities of the corresponding instances being part of positive class.
+        """
         if indices:
             return sigmoid(self.X[indices] @ weights)
         
         return sigmoid(self.X @ weights)
     
     def __count_corrects(self, weights):
-        preds = sigmoid(np.dot(self.X, weights))
-        to_prediction = np.vectorize(lambda x: 1 if x > 0.5 else -1)
-        preds = to_prediction(preds)
+        preds = np.where(self.X @ weights > 0, 1, -1)
         preds = np.abs((preds + self.y))/2
         return np.sum(preds)
 
@@ -38,9 +38,15 @@ class LogisticRegression:
         return self.__count_corrects(weights) / self.X.shape[0]
     
     def accuracy_fraction(self, weights: np.array):
+        """
+        Returns a string of format 'correct / total' instead of a decimal number representing accuracy.
+        """
         return f'{int(self.__count_corrects(weights))} / {self.X.shape[0]}'
 
     def loss_separated(self, weights: np.array):
+        """
+        Returns the tuple (loss, lambda * regularizer)
+        """
         z = -self.y * np.dot(self.X, weights)
         z = np.logaddexp(0, z)          # for numerical stability
         z = np.mean(z)
@@ -55,6 +61,9 @@ class LogisticRegression:
         return np.dot(self.X.T, r) / self.X.shape[0] + 2 * self.lambda_ * weights
 
     def feature_size(self):
+        """
+        Returns the dimension of the feature space of the dataset (aka the dimension of a single vector).
+        """
         return self.X.shape[1]
 
     def standard_scaling(self):
@@ -71,6 +80,9 @@ class LogisticRegression:
         return self
 
     def row_norm(self):
+        """
+        L2 row wise normalization of each instance of the dataset.
+        """
         self.X /= np.linalg.norm(self.X, axis=1, keepdims=True)
         return self
 

@@ -47,6 +47,8 @@ class DescentMethod:
             iterator = tqdm(iterator)
         return iterator
 
+    def get_dict(self): pass
+
 class Armijo(DescentMethod):
     def __init__(self, init_step, shrink_factor, slope):
         super().__init__()
@@ -86,6 +88,10 @@ class Armijo(DescentMethod):
     def __str__(self):
         return f'AGD(a={self.init_step}, sr={self.shrink_factor}, sl={self.slope})'
 
+    def get_dict(self):
+        return {'alpha': self.init_step, 'shrink': self.shrink_factor, 'slope': self.slope}
+        
+
 class HeavyBall(DescentMethod):
     def __init__(self, alpha, beta):
         super().__init__()
@@ -117,6 +123,9 @@ class HeavyBall(DescentMethod):
     
     def __str__(self):
         return f'HB(a={self.alpha}, b={self.beta})'
+
+    def get_dict(self):
+        return {'alpha': self.alpha, 'beta': self.beta}
 
 class Nesterov(DescentMethod):
     def __init__(self):
@@ -165,3 +174,6 @@ class Nesterov(DescentMethod):
     
     def __str__(self):
         return f'NAG'
+
+    def get_dict(self):
+        return dict()
