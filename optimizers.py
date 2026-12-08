@@ -83,10 +83,10 @@ class Armijo(DescentMethod):
         return x0
     
     def simple_name(self):
-        return 'AGD'
+        return 'GD'
 
     def __str__(self):
-        return f'AGD(a={self.init_step}, sr={self.shrink_factor}, sl={self.slope})'
+        return f'GD(a={self.init_step}, sr={self.shrink_factor}, sl={self.slope})'
 
     def get_dict(self):
         return {'alpha': self.init_step, 'shrink': self.shrink_factor, 'slope': self.slope}

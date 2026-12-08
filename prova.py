@@ -24,9 +24,7 @@ def run_all_opts_all_datasets_all_lambdas(datasets: list[str], opts: list[Descen
             for o in opts:
                 o.reset()
                 o.descent(x0=np.zeros(p), f=lr.loss, g=lr.gradient, gtol=MY_GTOL, max_it=10_000)
-                print(lr.accuracy(o.best_xk), o.best_fk)
 
-            continue
             for o in opts:
                 run = wandb.init(entity='marcopaglio-universit-di-firenze', project='OTML', name=f'{ds_sn} {o.simple_name()}',
                                  config={'dataset': ds, 'lambda': l, 'optimizer': o.simple_name(), 'reg': 'l1'} | o.get_dict()
@@ -37,7 +35,7 @@ def run_all_opts_all_datasets_all_lambdas(datasets: list[str], opts: list[Descen
                 
 
 run_all_opts_all_datasets_all_lambdas(
-    ['datasets/a3a', 'datasets/colon-cancer', 'datasets/ionosphere', 'datasets/phishing'],
-    [Armijo(1, .1, 1e-4), HeavyBall(1e-3, .9), Nesterov()],
-    [1]
+    ['datasets/colon-cancer'],
+    [HeavyBall(1e-3, .99), HeavyBall(1e-2, .99), HeavyBall(1e-1, .99)],
+    [0]
 )
