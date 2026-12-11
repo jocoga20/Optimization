@@ -44,7 +44,10 @@ class DescentMethod:
     def get_iterator(self, max_it, pbar):
         iterator = range(int(max_it))
         if pbar:
-            iterator = tqdm(iterator)
+            if isinstance(pbar, str):
+                iterator = tqdm(iterator, desc=pbar)
+            else:
+                iterator = tqdm(iterator)
         return iterator
 
     def get_dict(self): pass

@@ -47,7 +47,7 @@ class LogisticRegression:
         """
         Returns the tuple (loss, lambda * regularizer)
         """
-        z = -self.y * np.dot(self.X, weights)
+        z = -self.y * (self.X @ weights)
         z = np.logaddexp(0, z)          # for numerical stability
         z = np.mean(z)
         return z, self.lambda_ * np.dot(weights, weights)
@@ -56,9 +56,23 @@ class LogisticRegression:
         return sum(self.loss_separated(weights))
 
     def gradient(self, weights: np.array):
-        r = -self.y * np.dot(self.X, weights)
+        r = -self.y * (self.X @ weights)
         r = -self.y * sigmoid(r)
         return np.dot(self.X.T, r) / self.X.shape[0] + 2 * self.lambda_ * weights
+
+    def loss_and_gradient(self, weights: np.array):
+        n = self.X.shape[0]
+
+        z = -self.y * (self.X @ weights)
+
+        log_term = np.mean(np.logaddexp(0, z))
+        reg = self.lambda_ * np.dot(weights, weights)
+        loss = log_term + reg
+
+        r = -self.y * sigmoid(z)
+        grad = self.X.T @ r / n + 2 * self.lambda_ * weights
+
+        return loss, grad
 
     def feature_size(self):
         """
@@ -90,3 +104,9 @@ class LogisticRegression:
         mask = (self.X != self.X[0]).any(axis=0)
         self.X = self.X[:, mask]
         return self
+
+    def get_chance_level(self):
+        pos, _, neg = np.bincount(self.y.astype(np.int64) + 1)
+        if pos > neg:
+            return pos / (pos + neg)
+        return neg / (pos + neg)
