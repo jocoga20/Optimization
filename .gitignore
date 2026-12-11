@@ -1,6 +1,4 @@
-datasets/
 __pycache__/
-logs/
-*.png
+datasets/
 *.jpg
-wandb/
+*.png
