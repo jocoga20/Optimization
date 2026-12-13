@@ -20,7 +20,7 @@ def odd_method(x0, distance):
     p = x0.shape[0]
     return x0 - even_dx(p) * distance / sqrt(p)
 
-def random_method(x0, distance, seed=42):
+def random_method(x0, distance, seed):
     p = x0.shape[0]
     rng = np.random.default_rng(seed)
     dx = rng.standard_normal(p, dtype=MY_DTYPE)

@@ -21,7 +21,7 @@ def finish_scatter_plot(xlabel, ylabel, title, logscale, path=None):
         plt.show()
     else:
         print(f'Saving plot to \'{path}\'')
-        plt.savefig(path, dpi=300)
+        plt.savefig(path, dpi=250)
 
 
 def runtime_vs_error(
@@ -43,5 +43,5 @@ def inverse_error_vs_iterations(optimizers: list[DescentMethod], fstar=0., logsc
     plt.clf()
     for o in optimizers:
         fk = np.array(o.fks)
-        plt.scatter(1 / (fk - fstar), np.arange(len(fk)), s=2, marker='o', label=str(o))
+        plt.scatter(1 / (fk - fstar), np.arange(1, len(fk)+1), s=2, marker='o', label=str(o))
     finish_scatter_plot(xlabel=r'$(f_k - f^*)^{-1}$', ylabel='k', title=title, logscale=logscale, path=path)

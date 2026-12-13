@@ -9,7 +9,7 @@ def sigmoid(x):
     return 1 / (1 + cexp(-x))
 
 class LogisticRegression:
-    def __init__(self, X: np.array, y: np.array, lambda_: float):
+    def __init__(self, X: np.array, y: np.array, lambda_: float = 0.):
         self.X = X
         self.y = y
         self.lambda_ = lambda_
@@ -81,6 +81,10 @@ class LogisticRegression:
         return self.X.shape[1]
 
     def standard_scaling(self):
+        """
+        Transforms each feature column c of X as c' = (c-m) / d.
+        Where m = mean(c) and d = std(c).
+        """
         m = self.X.mean(axis=0)
         d = self.X.std(axis=0)
         d = np.where(d == 0, 1., d)
@@ -88,6 +92,10 @@ class LogisticRegression:
         return self
 
     def min_max_scaling(self):
+        """
+        Transforms each feature column c of X as c' = (c-m) / (M-m).
+        Where m = min(c) and M = max(c).
+        """
         m = self.X.min(axis=0)
         M = self.X.max(axis=0)
         self.X = (self.X - m) / (M - m)
@@ -106,7 +114,18 @@ class LogisticRegression:
         return self
 
     def get_chance_level(self):
+        """
+        Gives the ratio of the majority class in the dataset. Assuming dataset is binary.
+        """
         pos, _, neg = np.bincount(self.y.astype(np.int64) + 1)
         if pos > neg:
             return pos / (pos + neg)
         return neg / (pos + neg)
+
+    def add_bias(self):
+        """
+        Adds a column of 1 to X to account for bias in the model.
+        It is recommended to call this method after **remove_constant_columns**
+        """
+        self.X = np.hstack([self.X, np.ones((self.X.shape[0], 1))])
+        return self
